@@ -99,8 +99,9 @@ export default function Quiz() {
 
   if (current === -1) {
     const result = getResult();
+    if (!result) return null;
     const imageSrc = `/${result}.png`;
-    const animalName = result?.charAt(0).toUpperCase() + result?.slice(1);
+    const animalName = result.charAt(0).toUpperCase() + result.slice(1);
     return (
       <div className="flex flex-col items-center gap-4">
         <h2 className="text-2xl font-semibold">You are a {animalName}!</h2>
